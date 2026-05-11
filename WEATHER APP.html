@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+   body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1f4037, #99f2c8);
+}
+
+/* container */
+.box{
+    text-align:center;
+}
+
+/* input + button in one line */
+.top{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+}
+
+/* input */
+input{
+    padding:12px;
+    width:220px;
+    border:none;
+    outline:none;
+    border-radius:25px;
+    font-size:16px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    background-color: #c2ecd8;
+}
+
+/* button */
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:25px;
+    background: linear-gradient(45deg, #ff7e5f, #feb47b);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* result below */
+h3{
+    margin-top:15px;
+    padding:15px 20px;
+    background: rgba(255,255,255,0.2);
+    border-radius:15px;
+    backdrop-filter: blur(10px);
+    color:#201f1f;
+}
+</style>
+</head>
+<body>
+    <!-- Create a whether app that fetches and displays weather data (like temperature
+      and condition)for a city using API -->
+     <div class="box">
+    <div class="top">
+        <input type="text">
+        <button>show weather</button>
+    </div>
+    <h3></h3>
+</div>
+</body>
+<!-- <script> 
+    // let input = document.querySelector("input")
+    // let btn = document.querySelector("button")
+    // let text = document.querySelector("h3")
+
+    // //https://api.openweathermap.org/data/2.5/weather?q=peshawar&appid=560dc8bfa2794a7872a2c953177e7dd9
+    // btn.addEventListener("click" , ()=>{
+    //     let cityName = input.value
+    //     fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=560dc8bfa2794a7872a2c953177e7dd9&units=metric`)
+    // .then(response => response.json())
+    // .then(data => {
+    //     text.textContent = `Current Temp of  ${cityName} is ${data.main.temp}`
+    // })
+    // })
+    </script> -->
+  <script>
+let input = document.querySelector("input")
+let btn = document.querySelector("button")
+let text = document.querySelector("h3")
+
+btn.addEventListener("click" , ()=>{
+    let cityName = input.value
+
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=560dc8bfa2794a7872a2c953177e7dd9&units=metric`)
+    .then(response => response.json())
+    .then(data => {
+        if(data.cod === "404"){
+            text.textContent = "City not found ❌"
+        } else {
+            let temp = data.main.temp
+            let condition = data.weather[0].main
+
+            text.textContent = `🌍 ${cityName} | 🌡 ${temp}°C | ☁️ ${condition}`
+        }
+    })
+    .catch(()=>{
+        text.textContent = "Error fetching data ⚠️"
+    })
+})
+</script>
+    
+
+
+</html>
